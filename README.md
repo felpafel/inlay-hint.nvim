@@ -68,7 +68,7 @@ Since inlay hints got integrated to `Neovim` many authors deprecated/archived th
 
 ## Prerequisites
 
-- [`NVIM v0.10.0`](https://github.com/neovim/neovim/releases/tag/v0.10.0) or newer.
+- [`NVIM v0.13.0`](https://github.com/neovim/neovim/releases/tag/v0.10.0) or newer.
 
 ## Installation
 
@@ -126,7 +126,7 @@ require('inlay-hint').setup({
   -- line_hints: array with all hints present in current line.
   -- options: table with this plugin configuration.
   -- bufnr: buffer id from where the hints come from.
-  display_callback = function(line_hints, options, bufnr, winid)
+  display_callback = function(line_hints, options, bufnr)
     if options.virt_text_pos == 'inline' then
       local lhint = {}
       for _, hint in pairs(line_hints) do
@@ -220,7 +220,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
 ```lua
 require('inlay-hint').setup({
-  display_callback = function(line_hints, options, bufnr, winid)
+  display_callback = function(line_hints, options, bufnr)
   if options.virt_text_pos == 'inline' then
     local lhint = {}
     for _, hint in pairs(line_hints) do
